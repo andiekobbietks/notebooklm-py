@@ -18,7 +18,7 @@ This roadmap captures the proposed work for the AndieKobbieTech fork. It deliber
 ### R1 — Verified archive/export contract
 **Priority:** P0 · **Type:** Research / design
 
-Inventory the NotebookLM resource classes and the exact retrieval/export capability available for each. Define resumable exports and a resource-level status vocabulary: `available`, `unsupported`, `not_authorized`, `not_found`, `failed`, `not_tested`.
+Inventory the NotebookLM resource classes and the exact retrieval/export capability available for each. Define resumable exports and a resource-level status vocabulary: `available`, `partial`, `unsupported`, `not_authorized`, `not_found`, `failed`, `not_tested`, `unknown`.
 
 **Acceptance:** evidence-backed capability matrix; explicit distinction between original files and indexed text; tests for partial failure, empty results, pagination and resume; no promise to retrieve original bytes unless the service returns them.
 
