@@ -25,4 +25,4 @@ The proposed manifest records resource identity/type, retrieval outcome/time, ex
 
 A checksum verifies bytes relative to a manifest. It does not prove ownership, authorship, consent or licensing.
 
-See [the full archive/provenance model](../fork/archive-provenance-model.md).
+See [the full archive/provenance model](https://github.com/andiekobbietks/notebooklm-py/blob/main/docs/fork/archive-provenance-model.md).
