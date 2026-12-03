@@ -68,14 +68,14 @@ flowchart LR
 | Entity | Meaning | Examples / notes |
 |---|---|---|
 | Invocation | One process execution | `notebooklm [GLOBAL OPTIONS] COMMAND` |
-| Global options | Cross-command configuration | `--profile`, `--storage`, `--backend`, `--json`, verbosity |
+| Global options | Cross-command configuration | `--profile`, `--storage`, `--backend`, verbosity |
 | Profile | Named credential/configuration context | Default profile or named profile |
 | Notebook context | Target notebook resolution | Explicit `-n`, `NOTEBOOKLM_NOTEBOOK`, active context |
 | Command | User-intent operation | `source add`, `ask`, `generate audio`, `download report` |
 | Request / plan | Transport-neutral operation input | Validated identifiers and operation parameters |
 | Result | Typed service outcome | Notebook, source, answer, artifact status, path, etc. |
 | Error envelope | Stable machine-readable failure category | JSON `code`, message and relevant details |
-| Process status | Shell control-flow signal | 0, 1, 2, 130; command-specific documented exceptions |
+| Command output option | Per-command output selection | Supported commands accept `--json` after the command (for example, `notebooklm status --json`); it is not a root/global option |\n| Process status | Shell control-flow signal | 0, 1, 2, 130; command-specific documented exceptions |
 
 ### Context resolution
 
