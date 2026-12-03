@@ -50,7 +50,7 @@ The maintenance approach is to:
 4. Keep fork-specific work isolated where practical, with tests and explicit documentation.
 5. Offer suitable bug fixes and general improvements back to upstream rather than assuming every fork-specific change belongs there.
 
-The scheduled upstream workflow opens or updates a pull request; it does not merge changes automatically. See [UPSTREAM maintenance](docs/fork/upstream-maintenance.md).
+An upstream-sync workflow is being introduced through a separate reviewed pull request. Until that workflow is merged and validated, upstream updates remain a manual, reviewable process. It will open or update a pull request but will not auto-merge. See [UPSTREAM maintenance](docs/fork/upstream-maintenance.md).
 
 ## Licence and attribution
 
