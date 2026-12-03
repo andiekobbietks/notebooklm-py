@@ -70,7 +70,7 @@ Use a finite status vocabulary and retain error context. A resource should have 
 
 | Status | Meaning |
 |---|---|
-| `available` | Content or metadata was retrieved and recorded |
+| `available` | The complete representation for this resource was retrieved and recorded successfully |\n| `partial` | Some content was retrieved, but the complete representation could not be obtained; preserve retrieved bytes plus failure/pagination context |
 | `unsupported` | The current exporter has no supported retrieval method for this resource |
 | `not_authorized` | The service or account denied access |
 | `not_found` | The service explicitly reported that the referenced resource does not exist |
