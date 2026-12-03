@@ -6,8 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: upstream-sync
@@ -16,6 +15,9 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Check out fork
         uses: actions/checkout@v4
@@ -37,7 +39,16 @@ jobs:
         run: |
           set -euo pipefail
           branch="automation/upstream-sync"
-          git checkout -B "$branch" origin/main
+          git fetch origin "$branch" || true
+          if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+            git checkout -B "$branch" "origin/$branch"
+          else
+            git checkout -B "$branch" origin/main
+          fi
+
+          # Bring the latest fork main into the integration branch without
+          # discarding reviewer-authored conflict resolutions or other commits.
+          git merge --no-edit origin/main
 
           upstream_sha="$(git rev-parse upstream/main)"
           fork_sha="$(git rev-parse origin/main)"
@@ -64,7 +75,7 @@ jobs:
 
       - name: Push integration branch
         if: steps.sync.outputs.changed == 'true'
-        run: git push --force-with-lease origin automation/upstream-sync
+        run: git push origin automation/upstream-sync
 
       - name: Open or update pull request
         if: steps.sync.outputs.changed == 'true'
@@ -74,18 +85,7 @@ jobs:
           FORK_SHA: ${{ steps.sync.outputs.fork_sha }}
         run: |
           set -euo pipefail
-          body="$(cat <<EOF
-          ## Upstream integration
-
-          This PR brings upstream `teng-lin/notebooklm-py` into the fork.
-
-          - Upstream commit: `$UPSTREAM_SHA`
-          - Fork base commit: `$FORK_SHA`
-          - Source: https://github.com/teng-lin/notebooklm-py/commit/$UPSTREAM_SHA
-
-          Please review the diff and required checks before merging. This workflow never auto-merges.
-          EOF
-          )"
+          body="$(printf '## Upstream integration\n\nThis PR brings upstream `teng-lin/notebooklm-py` into the fork.\n\n- Upstream commit: `%s`\n- Fork base commit: `%s`\n- Source: https://github.com/teng-lin/notebooklm-py/commit/%s\n\nPlease review the diff and required checks before merging. This workflow never auto-merges.\n' "$UPSTREAM_SHA" "$FORK_SHA" "$UPSTREAM_SHA")"
 
           existing="$(gh pr list --head automation/upstream-sync --base main --json number --jq '.[0].number // empty')"
           if [ -n "$existing" ]; then
