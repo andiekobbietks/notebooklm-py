@@ -5,7 +5,7 @@
 
 Keep upstream history and licence notices. Sync through a dedicated branch and reviewable pull request. Do not auto-merge upstream changes or resolve conflicts blindly.
 
-The proposed [upstream sync workflow](../../.github/workflows/upstream-sync.yml) runs weekly and supports manual dispatch. It records commit SHAs and opens/updates a PR. Review workflow permissions and run a manual dispatch after merge before relying on it operationally.
+An upstream sync workflow is proposed in a separate pull request and is not yet part of this revision. Until it is merged and validated, sync manually using the steps below. Do not rely on scheduled or manual workflow dispatch yet.
 
 Local setup:
 
