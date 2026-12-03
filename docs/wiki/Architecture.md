@@ -1,6 +1,6 @@
 # Architecture
 
-See the [architecture and data-model document](../fork/architecture-and-data-models.md) for Mermaid diagrams and the detailed conceptual model.
+See the [architecture and data-model document](https://github.com/andiekobbietks/notebooklm-py/blob/main/docs/fork/architecture-and-data-models.md) for Mermaid diagrams and the detailed conceptual model.
 
 ## High-level boundaries
 
